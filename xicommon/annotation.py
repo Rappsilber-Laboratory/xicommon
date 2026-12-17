@@ -106,7 +106,7 @@ def annotate(request):
 
 def _build_config(config_json):
     """
-    Build the xicommon Config from a xiSEARCH2 config.
+    Build the xicommon Config object from a xiSEARCH2 config dictionary.
 
     FORMAT: xi2 only. config_json is the xiSEARCH2 config JSON, i.e. the
     search.config column (s_config) that xiSEARCH2 stores verbatim from the
