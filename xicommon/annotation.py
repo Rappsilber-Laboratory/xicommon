@@ -4,10 +4,6 @@ Spectrum annotation for xi2 data (xiSEARCH2 config + xi2 peptides).
 Lives in xicommon so that every API that serves xiVIEW (crosslinking-api,
 xiview-website) can use the same code.
 
-Based on xi2annotator/annotation.py (xi2annotator 1.0.4 plus the unreleased
-find_xi2_peptide_indices fix), but with every xi1/xi2 format conversion taken out.
-It assumes the request is already in the format xicommon wants, and returns what
-xicommon computes, serialised the same way xi2annotator does for xiSPEC.
 
 Comments marked "FORMAT:" say which format a value is in, and where xi2annotator
 (or xiVIEW) currently converts between formats. Line numbers in xicommon refer to
