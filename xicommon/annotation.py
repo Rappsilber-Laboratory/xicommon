@@ -66,7 +66,7 @@ def annotate(request):
     annotation = request['annotation']
 
     # step a: config
-    config = _build_config(annotation['config'])
+    config = Config(**annotation['config'])
 
     # step c: crosslinker
     crosslinker_idx = _choose_crosslinker(config, annotation.get('crosslinkerID'))
