@@ -154,9 +154,6 @@ def _choose_crosslinker(config, crosslinker_id):
         return None
     if crosslinker_id is None:
         # xi2annotator raises on an explicit null (config.crosslinker[None]);
-        # here a missing/null id only works when there is no ambiguity.
-        if len(config.crosslinker) == 1:
-            return 0
         raise ValueError(f"Config has {len(config.crosslinker)} crosslinkers but the "
                          "request has no crosslinkerID")
     if not 0 <= crosslinker_id < len(config.crosslinker):
