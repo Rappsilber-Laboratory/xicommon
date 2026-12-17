@@ -44,7 +44,7 @@ from xicommon.mock_context import MockContext
 from xicommon.spectra_reader import Spectrum
 
 # xi2 modification position meaning C-terminal (see _build_peptide_db)
-XI2_CTERM_POSITION = 32767
+CTERM_POSITION = 32767
 # split an Xmod peptide into modified residues (modX uses const.PEPTIDE_TO_AMINO_ACID)
 XMOD_PEPTIDE_TO_AMINO_ACID = re.compile(b'([A-Z][^A-Z\\-]*)')
 
