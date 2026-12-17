@@ -96,39 +96,6 @@ def annotate(request):
                            crosslinker_idx, full_match_spectrum, annotations, precursor)
 
 
-# ---------------------------------------------------------------------------
-# step a: config
-# ---------------------------------------------------------------------------
-
-def _build_config(config_json):
-    """
-    Build the xicommon Config object from a xiSEARCH2 config dictionary.
-
-    FORMAT: xi2 only. config_json is the xiSEARCH2 config dictionary as derived from
-    JSON, i.e. the search.config column (s_config) that xiSEARCH2 stores verbatim 
-    from the config file it was run with (xisearch2/__main__.py:724). xiVIEW passes it
-    through unchanged as annotation.config.
-
-    Not done here, unlike xi2annotator:
-    - No xi1 config (annotation.fragmentTolerance / ions / modifications / losses /
-      crosslinker.modMass + stubs1/stubs2). xi2annotator converts that with
-      create_config_from_json_format (annotation.py:385-457). mzIdentML/PRIDE data
-      would need that conversion, or a converter that writes this format.
-    - No default losses. xi2annotator adds H2O and NH3 when config.fragmentation
-      has no losses (annotation.py:43-53); xicommon's own default is no losses
-      (config.py:896), which is also what the search used. If the display should
-      show H2O/NH3 anyway, that is a choice for whoever builds the config.
-    - No changes from xiVIEW's settings form. xiVIEW's form_to_json_request_xi2
-      (DataSettingsView.js:360-466) edits the config client-side; that should send
-      a config that is already correct.
-
-    Note: a stored config can name a preset, e.g. "crosslinker": "DSSO". Config()
-    expands the name from the installed xicommon (config.py:102), so its
-    cleavage_stubs come from this xicommon version, not from the stored JSON.
-    Not a format conversion, but the result depends on the xicommon version.
-    """
-    return Config(**config_json)
-
 
 # ---------------------------------------------------------------------------
 # step c: crosslinker
@@ -217,7 +184,7 @@ def _build_peptide_db(ctx, peptides):
         for mod_id, position in zip(ids, positions):
             if position == 0:
                 mods[0] = mod_id + 1
-            elif position == XI2_CTERM_POSITION:
+            elif position == CTERM_POSITION:
                 mods[1] = mod_id + 1
             else:
                 mods[position + 1] = mod_id + 1
